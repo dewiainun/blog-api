@@ -18,7 +18,7 @@ import { logger } from '@/lib/winston';
 * models
 */
 import Blog from '@/models/blog';
-import comment from '@/models/comment';
+import Comment from '@/models/comment';
 
 /* 
 * types
@@ -40,7 +40,7 @@ const commentBlog = async (req: Request, res: Response): Promise<void> => {
     const userId = req.userId;
 
     try {
-        const blog = await Blog.findById(blogId).select('commentsCount').exec();
+        const blog = await Blog.findById(blogId).select('_id commentsCount').exec();
 
         if (!blog) {
             res.status(404).json({
@@ -52,7 +52,7 @@ const commentBlog = async (req: Request, res: Response): Promise<void> => {
 
         const cleanContent = purify.sanitize(content);
 
-        const newComment = await comment.create({
+        const newComment = await Comment.create({
             blogId,
             content: cleanContent,
             userId,
